@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ribal · Soporte informático a domicilio y remoto</title>
+<meta name="description" content="Diagnóstico, puesta a punto, instalación y configuración de equipos. A domicilio y en remoto.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F0F1F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E15" media="(prefers-color-scheme: dark)">
+<!-- Vista previa al compartir el enlace (WhatsApp, redes) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://ribaltech.github.io/">
+<meta property="og:title" content="Ribal">
+<meta property="og:description" content="Soporte informático a domicilio y remoto">
+<meta property="og:image" content="https://ribaltech.github.io/icono.png">
+<link rel="canonical" href="https://ribaltech.github.io/">
+<link rel="icon" type="image/png" href="icono.png">
+<link rel="apple-touch-icon" href="icono.png">
+<style>
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(Poppins-Regular.ttf)}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(Poppins-Medium.ttf)}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(Poppins-SemiBold.ttf)}
+
+/* Mismos grises que la app (app/ui/tema.py) */
+:root{--fondo:#F0F1F5;--panel:#FFFFFF;--texto:#0A0E15;--gris:#4E576A;--linea:#E0E4EB;--borde:#BFC6D4;--pasar:#F0F1F5}
+@media (prefers-color-scheme:dark){
+  :root{--fondo:#0A0E15;--panel:#11151D;--texto:#FFFFFF;--gris:#BFC6D4;--linea:#2B313D;--borde:#4E576A;--pasar:#212631}
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;padding:16px;display:flex;background:var(--fondo);color:var(--texto);font:400 15px/1.5 Poppins,system-ui,sans-serif}
+.hoja{width:100%;max-width:460px;margin:auto;padding:32px 22px 28px;background:var(--panel);border:1px solid var(--linea);border-radius:24px}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
+
+.marca{text-align:center;margin-bottom:24px}
+.logo{width:68px;height:68px;margin:0 auto 10px;padding:8px;border-radius:17px;background:var(--texto)}
+.logo img{display:block;width:100%;height:100%}
+h1{font-size:24px;font-weight:600;line-height:1.3}
+.marca p{text-wrap:balance;font-size:14px;color:var(--gris)}
+
+.boton{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;margin-bottom:10px;padding:10px 16px;border:1px solid var(--borde);border-radius:12px;font-weight:500;text-decoration:none}
+.boton:hover{background:var(--pasar)}
+.boton.principal{background:var(--texto);border-color:var(--texto);color:var(--panel)}
+.boton.principal:hover{opacity:.88}
+.boton svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+h2{margin-top:28px;font-size:18px;font-weight:600}
+h3{margin-top:18px;font-size:13px;font-weight:500;color:var(--gris)}
+ul{list-style:none}
+li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.ultima li:last-child{border-bottom:0}
+small{display:block;margin-top:1px;font-size:13px;color:var(--gris)}
+.precio{white-space:nowrap;font-weight:500}
+
+footer{margin-top:20px;font-size:13px;line-height:1.7;text-align:center;color:var(--gris)}
+footer a{white-space:nowrap}
+
+/* Móviles muy estrechos */
+@media (max-width:350px){body{padding:8px}.hoja{padding:28px 16px 24px}.boton{padding:10px 8px}}
+
+/* Ordenador: marca y botones a la izquierda, servicios a la derecha */
+@media (min-width:860px){
+  .hoja{max-width:940px;padding:48px;display:grid;grid-template-columns:320px 1fr;column-gap:64px}
+  .contacto{align-self:center}
+  h2{margin-top:0}
+  footer{grid-column:1/-1;margin-top:28px}
+}
+</style>
+</head>
+<body>
+<div class="hoja">
+
+<header class="contacto">
+  <div class="marca">
+    <div class="logo">
+      <picture>
+        <source srcset="diamante_negro.png" media="(prefers-color-scheme: dark)">
+        <img src="diamante_blanco.png" alt="" width="52" height="52">
+      </picture>
+    </div>
+    <h1>Ribal</h1>
+    <p>Soporte informático a domicilio y remoto</p>
+  </div>
+  <nav aria-label="Contacto y redes">
+    <a class="boton principal" href="https://wa.me/34692451960" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
+      Escríbenos por WhatsApp
+    </a>
+    <a class="boton" href="https://www.instagram.com/ribalspa.tec" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M16.5 7.5v.01"/></svg>
+      Instagram
+    </a>
+    <a class="boton" href="https://www.tiktok.com/@ribaltech" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.917v4.034A9.948 9.948 0 0 1 16 10v4.5a6.5 6.5 0 1 1-8-6.326V12.5a2.5 2.5 0 1 0 4 2V3h4.083A6.005 6.005 0 0 0 21 7.917z"/></svg>
+      TikTok
+    </a>
+  </nav>
+</header>
+
+<!-- PRECIOS: cambia «Consultar» por el precio, por ejemplo: 35 €   (en Programas: desde 25 €) -->
+<main>
+  <h2>Servicios</h2>
+
+  <h3>Análisis del equipo</h3>
+  <ul>
+    <li><div>Diagnóstico<small>Revisión completa e informe con recomendaciones</small></div><span class="precio">Consultar</span></li>
+    <li><div>Puesta a punto<small>Diagnóstico y se soluciona todo lo encontrado</small></div><span class="precio">Consultar</span></li>
+  </ul>
+
+  <h3>Instalación y configuración</h3>
+  <ul>
+    <li><div>Equipo nuevo<small>Configuración, programas básicos y actualizaciones</small></div><span class="precio">Consultar</span></li>
+    <li><div>Programas<small>Precio por programa</small></div><span class="precio">Consultar</span></li>
+  </ul>
+
+  <h3>Servicios sueltos</h3>
+  <ul class="ultima">
+    <li><div>Limpieza y optimización</div><span class="precio">Consultar</span></li>
+    <li><div>Drivers</div><span class="precio">Consultar</span></li>
+    <li><div>Actualizaciones</div><span class="precio">Consultar</span></li>
+  </ul>
+</main>
+
+<footer>Para más información o una cotización, escríbenos a <a href="mailto:ribaltech.spa@gmail.com">ribaltech.spa@gmail.com</a></footer>
+
+</div>
+</body>
+</html>
