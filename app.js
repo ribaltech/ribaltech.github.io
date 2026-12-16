@@ -25,7 +25,7 @@ cara:'<path d="M20 12V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h6l7-7zM13
 info:'<circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/>',baja:'<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 11l5 5 5-5M12 4v12"/>'
 };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const quieto = matchMedia('(prefers-reduced-motion:reduce)'); // quien pide menos movimiento en su equipo
+const quieto = { matches: 'quieto' in document.documentElement.dataset }; // quien pide menos movimiento en su equipo (se decide en index.html)
 const ico = (n, c = '') => `<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${ICONOS[n]}</svg>`;
 // Modo móvil: cada apartado ocupa una pantalla. Es la misma condición que en estilos.css
 const movil = matchMedia('(max-width:640px) and (min-height:440px)');
@@ -127,6 +127,7 @@ addEventListener('click', e => {
     if (caja) $(`#${caja.id} [data-nombre="${nombre}"]`).focus({ preventScroll: true });
   } else if (b.closest('.doble')) { solicitud[b.closest('.doble').dataset.campo] = b.textContent; pintarSolicitud(); }
 });
+$('#pedir').addEventListener('click', e => { e.currentTarget.href = enlaceWa(`${saludo()}\n\nNecesito presupuesto. Os cuento:`); });
 $('#enviar').addEventListener('click', pintarSolicitud); // el saludo, según la hora a la que se envía
 $('#barra').onclick = $('#pide').onclick = () => $('#v-solicitud').showModal();
 
@@ -229,20 +230,24 @@ if ('IntersectionObserver' in window) {
 }
 /* Cada conversación se reduce lo justo para caber entera en la pantalla. En ordenador se reducen todas a la vez */
 function ajustarOpiniones() {
-  carrusel.style.zoom = '';
-  carrusel.style.width = '';
+  const e = carrusel.style; e.width = e.scale = e.transformOrigin = e.margin = '';
   $$('.opinion').forEach(o => { o.firstElementChild.style.zoom = ''; });   // antes de medir, fuera la reducción del móvil
   if (salto.matches) {
     const cabe = Math.min(1180, innerWidth - 40), juntas = innerWidth > 800, ancho = juntas ? Math.max(cabe, 960) : cabe;
-    if (juntas) carrusel.style.width = ancho + 'px';
+    if (juntas) e.width = ancho + 'px';
     const hueco = innerHeight - 196 - $('.op-cab').offsetHeight, alto = Math.max(...$$('.opinion').map(o => o.offsetTop - (juntas ? 0 : carrusel.offsetTop) + o.offsetHeight));
-    carrusel.style.zoom = Math.max(.42, Math.min(1, cabe / ancho, hueco / alto)).toFixed(3);
+    const z = Math.max(.42, Math.min(1, cabe / ancho, hueco / alto)), c = getComputedStyle(carrusel), arriba = parseFloat(c.marginTop), abajo = parseFloat(c.marginBottom);
+    // Se encoge con «scale», que todos los navegadores calculan igual, y se quita el hueco que deja
+    const w = juntas ? ancho : document.documentElement.clientWidth / z;
+    e.width = w + 'px'; e.scale = z.toFixed(3); e.transformOrigin = 'top center';
+    e.margin = `${arriba * z}px 0 ${abajo * z - carrusel.offsetHeight * (1 - z)}px ${(document.documentElement.clientWidth - w) / 2}px`;
   }
   $$('.opinion').forEach(o => {
     const t = o.firstElementChild; t.style.zoom = '';
     if (!movil.matches) return;
     for (let z = 1; z > .58 && t.getBoundingClientRect().height > o.clientHeight + 1; ) t.style.zoom = z = +(z - .03).toFixed(2);
   });
+  flechas();
 }
 document.fonts.ready.then(ajustarOpiniones);
 

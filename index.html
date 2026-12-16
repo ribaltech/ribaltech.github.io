@@ -12,11 +12,14 @@
 <meta property="og:description" content="Puesta a punto de tu ordenador e instalación de programas, en remoto. Visitas en Barcelona, Terrassa, Sabadell y Rubí.">
 <meta property="og:image" content="https://ribaltech.github.io/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ribal","url":"https://ribaltech.github.io/","image":"https://ribaltech.github.io/compartir.jpg","logo":"https://ribaltech.github.io/icono.png","description":"Puesta a punto de ordenadores e instalación de programas, en remoto y a domicilio.","email":"ribaltech.spa@gmail.com","areaServed":["Barcelona","Terrassa","Sabadell","Rubí"],"sameAs":["https://www.instagram.com/ribalspa.tec","https://www.tiktok.com/@ribaltech"]}</script>
 <link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png"><link rel="stylesheet" href="estilos.css">
 <script>/* Tema elegido antes o, si no, el del dispositivo. Va aquí para que no parpadee */
 (function(){var t;try{t=localStorage.getItem('tema')}catch(e){}t=new URLSearchParams(location.search).get('tema')||t;t=document.documentElement.dataset.tema=t||(matchMedia('(prefers-color-scheme:dark)').matches?'oscuro':'claro');
 /* La foto de la portada se pide la primera para que aparezca antes */
-var l=document.createElement('link');l.rel='preload';l.as='image';l.href='img/portada-'+t+'.webp';document.head.append(l)})()</script>
+var l=document.createElement('link');l.rel='preload';l.as='image';l.href='img/portada-'+t+'.webp';document.head.append(l);
+/* Quien pide menos movimiento lo tiene. En Windows no se tiene en cuenta: allí ese ajuste se apaga casi siempre para ganar velocidad, también al optimizar el equipo */
+if(matchMedia('(prefers-reduced-motion:reduce)').matches&&!/Windows/.test(navigator.userAgent))document.documentElement.dataset.quieto=''})()</script>
 </head>
 <body>
 <nav class="menu ancho cristal" aria-label="Principal">
@@ -30,7 +33,7 @@ var l=document.createElement('link');l.rel='preload';l.as='image';l.href='img/po
 <header class="portada"><div class="ancho">
   <h1><span>Tu ordenador,</span><span>a punto</span></h1>
   <img class="persona en-claro" src="img/portada-claro.webp" width="1024" height="1024" loading="lazy" alt="Informático con gafas mostrando un portátil"><img class="persona en-oscuro" src="img/portada-oscuro.webp" width="1024" height="1024" loading="lazy" alt="Informático con gafas mostrando un portátil">
-  <div class="izq"><p>Lo ponemos al día e instalamos tus programas.</p></div>
+  <div class="izq"><p>Lo ponemos al día e instalamos tus programas.</p><a class="btn wa" id="pedir" target="_blank" rel="noopener" href="https://wa.me/34692451960" data-ico="wa">Pedir presupuesto</a></div>
   <div class="der cristal"><span data-ico="pc"></span><div><b>Te ayudamos a distancia</b>Y en persona por Barcelona</div></div>
 </div></header>
 
