@@ -2,130 +2,75 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ribal · Soporte informático a domicilio y remoto</title>
-<meta name="description" content="Diagnóstico, puesta a punto, instalación y configuración de equipos. A domicilio y en remoto.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F0F1F5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0E15" media="(prefers-color-scheme: dark)">
-<!-- Vista previa al compartir el enlace (WhatsApp, redes) -->
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_ES">
-<meta property="og:url" content="https://ribaltech.github.io/">
-<meta property="og:title" content="Ribal">
-<meta property="og:description" content="Soporte informático a domicilio y remoto">
-<meta property="og:image" content="https://ribaltech.github.io/icono.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ribal, soporte informático en Barcelona y en remoto</title>
+<meta name="description" content="Puesta a punto de tu ordenador e instalación de programas, en remoto. Visitas en Barcelona, Terrassa, Sabadell y Rubí.">
 <link rel="canonical" href="https://ribaltech.github.io/">
-<link rel="icon" type="image/png" href="icono.png">
-<link rel="apple-touch-icon" href="icono.png">
-<style>
-@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(Poppins-Regular.ttf)}
-@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(Poppins-Medium.ttf)}
-@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(Poppins-SemiBold.ttf)}
-
-/* Mismos grises que la app (app/ui/tema.py) */
-:root{--fondo:#F0F1F5;--panel:#FFFFFF;--texto:#0A0E15;--gris:#4E576A;--linea:#E0E4EB;--borde:#BFC6D4;--pasar:#F0F1F5}
-@media (prefers-color-scheme:dark){
-  :root{--fondo:#0A0E15;--panel:#11151D;--texto:#FFFFFF;--gris:#BFC6D4;--linea:#2B313D;--borde:#4E576A;--pasar:#212631}
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;padding:16px;display:flex;background:var(--fondo);color:var(--texto);font:400 15px/1.5 Poppins,system-ui,sans-serif}
-.hoja{width:100%;max-width:460px;margin:auto;padding:32px 22px 28px;background:var(--panel);border:1px solid var(--linea);border-radius:24px}
-a{color:inherit}
-a:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
-
-.marca{text-align:center;margin-bottom:24px}
-.logo{width:68px;height:68px;margin:0 auto 10px;padding:8px;border-radius:17px;background:var(--texto)}
-.logo img{display:block;width:100%;height:100%}
-h1{font-size:24px;font-weight:600;line-height:1.3}
-.marca p{text-wrap:balance;font-size:14px;color:var(--gris)}
-
-.boton{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;margin-bottom:10px;padding:10px 16px;border:1px solid var(--borde);border-radius:12px;font-weight:500;text-decoration:none}
-.boton:hover{background:var(--pasar)}
-.boton.principal{background:var(--texto);border-color:var(--texto);color:var(--panel)}
-.boton.principal:hover{opacity:.88}
-.boton svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-h2{margin-top:28px;font-size:18px;font-weight:600}
-h3{margin-top:18px;font-size:13px;font-weight:500;color:var(--gris)}
-ul{list-style:none}
-li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--linea)}
-.ultima li:last-child{border-bottom:0}
-small{display:block;margin-top:1px;font-size:13px;color:var(--gris)}
-.precio{white-space:nowrap;font-weight:500}
-
-footer{margin-top:20px;font-size:13px;line-height:1.7;text-align:center;color:var(--gris)}
-footer a{white-space:nowrap}
-
-/* Móviles muy estrechos */
-@media (max-width:350px){body{padding:8px}.hoja{padding:28px 16px 24px}.boton{padding:10px 8px}}
-
-/* Ordenador: marca y botones a la izquierda, servicios a la derecha */
-@media (min-width:860px){
-  .hoja{max-width:940px;padding:48px;display:grid;grid-template-columns:320px 1fr;column-gap:64px}
-  .contacto{align-self:center}
-  h2{margin-top:0}
-  footer{grid-column:1/-1;margin-top:28px}
-}
-</style>
+<!-- Lo que se ve al compartir el enlace por WhatsApp y redes -->
+<meta property="og:type" content="website"><meta property="og:locale" content="es_ES"><meta property="og:site_name" content="Ribal">
+<meta property="og:url" content="https://ribaltech.github.io/"><meta property="og:title" content="Tu ordenador, a punto">
+<meta property="og:description" content="Puesta a punto de tu ordenador e instalación de programas, en remoto. Visitas en Barcelona, Terrassa, Sabadell y Rubí.">
+<meta property="og:image" content="https://ribaltech.github.io/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png"><link rel="stylesheet" href="estilos.css">
+<script>/* Tema elegido antes o, si no, el del dispositivo. Va aquí para que no parpadee */
+(function(){var t;try{t=localStorage.getItem('tema')}catch(e){}t=new URLSearchParams(location.search).get('tema')||t;t=document.documentElement.dataset.tema=t||(matchMedia('(prefers-color-scheme:dark)').matches?'oscuro':'claro');
+/* La foto de la portada se pide la primera para que aparezca antes */
+var l=document.createElement('link');l.rel='preload';l.as='image';l.href='img/portada-'+t+'.webp';document.head.append(l)})()</script>
 </head>
 <body>
-<div class="hoja">
+<nav class="menu ancho cristal" aria-label="Principal">
+  <a class="marca" href="#"><span class="diamante"></span>Ribal</a>
+  <ul><li><a href="#sintoma">Tu equipo</a></li><li><a href="#programas">Programas</a></li><li><a href="#opiniones">Opiniones</a></li><li><a href="#preguntas">Preguntas</a></li></ul>
+  <button class="redondo tema" aria-label="Cambiar entre tema claro y oscuro"><span class="luna" data-ico="luna"></span><span class="sol" data-ico="sol"></span></button>
+  <a class="btn wa" data-wa data-ico="wa">Escríbenos</a><button class="btn pide" id="pide"></button>
+  <button class="redondo abrir" aria-label="Abrir menú" aria-expanded="false" data-ico="menu"></button>
+</nav>
 
-<header class="contacto">
-  <div class="marca">
-    <div class="logo">
-      <picture>
-        <source srcset="diamante_negro.png" media="(prefers-color-scheme: dark)">
-        <img src="diamante_blanco.png" alt="" width="52" height="52">
-      </picture>
-    </div>
-    <h1>Ribal</h1>
-    <p>Soporte informático a domicilio y remoto</p>
-  </div>
-  <nav aria-label="Contacto y redes">
-    <a class="boton principal" href="https://wa.me/34692451960" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>
-      Escríbenos por WhatsApp
-    </a>
-    <a class="boton" href="https://www.instagram.com/ribalspa.tec" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M16.5 7.5v.01"/></svg>
-      Instagram
-    </a>
-    <a class="boton" href="https://www.tiktok.com/@ribaltech" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.917v4.034A9.948 9.948 0 0 1 16 10v4.5a6.5 6.5 0 1 1-8-6.326V12.5a2.5 2.5 0 1 0 4 2V3h4.083A6.005 6.005 0 0 0 21 7.917z"/></svg>
-      TikTok
-    </a>
-  </nav>
-</header>
+<header class="portada"><div class="ancho">
+  <h1><span>Tu ordenador,</span><span>a punto</span></h1>
+  <img class="persona en-claro" src="img/portada-claro.webp" width="1024" height="1024" loading="lazy" alt="Informático con gafas mostrando un portátil"><img class="persona en-oscuro" src="img/portada-oscuro.webp" width="1024" height="1024" loading="lazy" alt="Informático con gafas mostrando un portátil">
+  <div class="izq"><p>Lo ponemos al día e instalamos tus programas.</p></div>
+  <div class="der cristal"><span data-ico="pc"></span><div><b>Te ayudamos a distancia</b>Y en persona por Barcelona</div></div>
+</div></header>
 
-<!-- PRECIOS: cambia «Consultar» por el precio, por ejemplo: 35 €   (en Programas: desde 25 €) -->
 <main>
-  <h2>Servicios</h2>
+<section class="fijo" aria-labelledby="t-listo"><div id="escena"><h2 id="t-listo">Todo listo, sin moverte</h2>
+  <div class="portatil"><div class="tapa"><div class="pantalla"><ul class="diag" id="diag"></ul></div></div><div class="base"></div></div><ol class="pasos"><li>Nos escribes</li><li>Nos conectamos</li><li>Recibes tu informe</li></ol></div></section>
 
-  <h3>Análisis del equipo</h3>
-  <ul>
-    <li><div>Diagnóstico<small>Revisión completa e informe con recomendaciones</small></div><span class="precio">Consultar</span></li>
-    <li><div>Puesta a punto<small>Diagnóstico y se soluciona todo lo encontrado</small></div><span class="precio">Consultar</span></li>
-  </ul>
+<section class="pantallazo" id="sintoma"><div class="ancho ayuda">
+  <div><h2>¿Qué le pasa a tu ordenador?</h2><div class="opciones" id="sintomas"></div></div>
+  <div class="marco entra"><div class="gente" id="gente"></div><div class="receta cristal" id="receta" aria-live="polite"></div></div></div></section>
 
-  <h3>Instalación y configuración</h3>
-  <ul>
-    <li><div>Equipo nuevo<small>Configuración, programas básicos y actualizaciones</small></div><span class="precio">Consultar</span></li>
-    <li><div>Programas<small>Precio por programa</small></div><span class="precio">Consultar</span></li>
-  </ul>
+<section class="pantallazo" id="programas"><div class="ancho"><h2 class="cab">Instalamos tus programas</h2><div class="estante" id="estante"></div></div></section>
 
-  <h3>Servicios sueltos</h3>
-  <ul class="ultima">
-    <li><div>Limpieza y optimización</div><span class="precio">Consultar</span></li>
-    <li><div>Drivers</div><span class="precio">Consultar</span></li>
-    <li><div>Actualizaciones</div><span class="precio">Consultar</span></li>
-  </ul>
-</main>
+<section class="pantallazo" id="como"><div class="ancho oscura"><ol><li>Nos escribes</li><li>Nos conectamos</li><li>Recibes tu informe</li></ol>
+  <figure class="papel entra"><div class="hoja" role="img" aria-label="Ejemplo del informe en PDF que recibe el cliente">
+    <div class="arriba"><span class="diamante"></span>Ribal<small><b>Informe de servicio</b>N.º 20261215-2135</small></div>
+    <h4>Datos del cliente</h4><dl><dt>Nombre</dt><dd>Ana Pérez</dd><dt>Fecha</dt><dd>15/12/2026</dd></dl>
+    <h4>Datos del equipo</h4><dl><dt>Equipo</dt><dd>Portátil</dd><dt>Modelo</dt><dd>Lenovo ThinkPad P14s</dd></dl>
+    <h4 class="raya">Datos del trabajo</h4><table><tr><td>20:37</td><td>Revisión general del equipo</td><td><i data-ico="ok"></i></td></tr><tr><td>20:45</td><td>Microsoft 365 instalado</td><td><i data-ico="ok"></i></td></tr><tr><td>20:49</td><td>Limpieza, 459 MB liberados</td><td><i data-ico="ok"></i></td></tr><tr><td>20:57</td><td>Windows actualizado</td><td><i data-ico="ok"></i></td></tr></table>
+    <h4>Prueba de esfuerzo</h4><svg viewBox="0 0 400 92" fill="none" aria-hidden="true"><path d="M34 8H330M34 42H330M34 76H330" stroke="#E0E4EB"/><path d="M34 8C110 14 150 12 200 24S290 40 330 44" stroke="#98A1B2" stroke-width="2.500" stroke-dasharray="5 5"/><path d="M34 8C110 12 170 14 220 18S300 28 330 28" stroke="#4E576A" stroke-width="2.500"/><circle cx="330" cy="44" r="4" fill="#98A1B2"/><circle cx="330" cy="28" r="4" fill="#4E576A"/><g fill="#667085" font-size="11"><text x="0" y="12">100 %</text><text x="0" y="46">80 %</text><text x="0" y="80">60 %</text></g><g fill="#0A0E15" font-size="11"><text x="341" y="31">Después</text><text x="341" y="49">Antes</text></g></svg>
+    <div class="abajo"><span>Gracias por confiar en Ribal.</span><span>Página 1 de 1</span></div>
+  </div><figcaption><span class="pdf">PDF</span>Informe_Ribal.pdf</figcaption></figure></div></section>
 
-<footer>Para más información o una cotización, escríbenos a <a href="mailto:ribaltech.spa@gmail.com">ribaltech.spa@gmail.com</a></footer>
+<section class="pantallazo" id="opiniones"><div class="ancho op-cab cab"><h2>Lo que dicen los clientes</h2><div><button class="redondo" id="ant" aria-label="Opinión anterior" data-ico="izq"></button><button class="redondo" id="sig" aria-label="Opinión siguiente" data-ico="der"></button></div></div><div class="carrusel" id="carrusel" tabindex="0" aria-label="Opiniones"></div></section>
 
+<div class="final">
+<section class="pantallazo" id="preguntas"><div class="ancho faq"><div class="lado"><h2>Preguntas</h2><img class="en-claro" src="img/pregunta-claro.webp" width="832" height="1040" alt="Informática con gafas, escuchando" loading="lazy"><img class="en-oscuro" src="img/pregunta-oscuro.webp" width="832" height="1040" alt="Informática con gafas, escuchando" loading="lazy"></div><div id="faq"></div><button class="todas" id="todas"></button></div></section>
+
+<section class="cierre"><div class="ancho cuadro"><div><h2>¿Hablamos?</h2><a class="btn wa" data-wa data-ico="wa"><span>Escríbenos<i> por WhatsApp</i></span></a><div class="redes"><a href="https://www.instagram.com/ribalspa.tec" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@ribaltech" target="_blank" rel="noopener">TikTok</a></div></div><img src="img/cierre.webp" width="1024" height="1024" alt="Informático con gafas saludando con el móvil en la mano" loading="lazy"></div></section>
+<footer class="ancho pie"><p>Para más información o un presupuesto, escríbenos a <a href="mailto:ribaltech.spa@gmail.com">ribaltech.spa@gmail.com</a></p></footer>
 </div>
-</body>
-</html>
+</main>
+<div class="paginas" id="paginas" aria-hidden="true"></div>
+
+<button class="barra fuera" id="barra"><span id="cuenta"></span><span>Ver</span></button>
+<dialog id="v-programas" aria-labelledby="t-prog"><header><h2 id="t-prog"></h2><button class="redondo" data-cerrar aria-label="Cerrar" data-ico="quitar"></button></header><ul class="filas" id="lista-prog"></ul><button class="btn" data-cerrar>Hecho</button></dialog>
+<dialog id="v-preguntas" aria-labelledby="t-preg"><header><h2 id="t-preg">Preguntas</h2><button class="redondo" data-cerrar aria-label="Cerrar" data-ico="quitar"></button></header><div class="faq" id="faq-todas"></div></dialog>
+<dialog id="v-solicitud" aria-labelledby="t-sol"><header><h2 id="t-sol">Tu solicitud</h2><button class="redondo" data-cerrar aria-label="Cerrar" data-ico="quitar"></button></header>
+  <ul class="filas" id="elegidos"></ul>
+  <div class="campo"><b>Cómo te atendemos</b><div class="doble" data-campo="modo"><button>En remoto</button><button>Presencial</button></div><div class="zona" id="zona" aria-live="polite"><p></p><button data-ico="lugar">Comprobar mi ubicación</button></div></div>
+  <a class="btn wa" id="enviar" target="_blank" rel="noopener" data-ico="wa">Enviar por WhatsApp</a></dialog>
+<script src="datos.js"></script><script src="app.js"></script>
+</body></html>
