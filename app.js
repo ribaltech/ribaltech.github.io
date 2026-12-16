@@ -257,7 +257,7 @@ const SALTOS = true;
 const DURA = 1000;   // milisegundos que tarda en pasar de un apartado a otro (más alto = más lento)
 const apartados = ['.portada', '.fijo', '#sintoma', '#programas', '#como', '#opiniones', '#preguntas', '.cierre'].map($).filter(a => !a.hidden);
 const enPantalla = () => apartados.reduce((m, a, n) => a.offsetHeight && a.getBoundingClientRect().top <= innerHeight * .4 ? n : m, 0);
-let viaje = null, ultimo = 0, valle = 0, desde = -1e4, pendiente = 0;
+let viaje = null, ultimo = -1e4, ritmo = 30, valle = 0, pico = 0, desde = -1e4, pendiente = 0;
 function viajar(a, alFinal) {
   const r = a.getBoundingClientRect(), y0 = scrollY, y1 = Math.min(document.documentElement.scrollHeight - innerHeight, Math.round(y0 + (alFinal ? r.bottom - innerHeight : r.top)));
   const t0 = performance.now(), este = viaje = { a };
@@ -280,9 +280,13 @@ addEventListener('wheel', e => {
   if (!SALTOS || !salto.matches || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || $('dialog[open]')) return;
   const ahora = e.timeStamp, f = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), baja = e.deltaY > 0;
   // Un gesto = un apartado. La inercia del panel táctil va perdiendo fuerza: solo cuenta como gesto nuevo
-  // si hubo una pausa, si la fuerza vuelve a subir con claridad o si se sigue empujando un buen rato
-  const t = ahora - desde, nuevo = ahora - ultimo > 120 || (t > 450 && f > valle * 1.8 + 20) || (t > 1700 && f >= 80);
-  ultimo = ahora; valle = t < 450 || nuevo ? f : Math.min(valle, f);
+  // si hubo una pausa, si la fuerza vuelve a subir con claridad o si se sigue empujando un buen rato.
+  // En una máquina virtual o por escritorio remoto, el panel llega como muchos giros de rueda cada vez más separados:
+  // por eso la pausa se compara con el ritmo que llevaban, y una racha entera cuenta como un solo gesto
+  const t = ahora - desde, hueco = ahora - ultimo, pausa = hueco > Math.max(140, Math.min(900, ritmo * 2.5));
+  const nuevo = pausa || (t > 450 && f > valle * 1.8 + 20) || (t > 1700 && f >= 80 && f > pico * .7 && hueco < 70 && ritmo < 70);
+  pico = nuevo ? f : Math.max(pico, f);
+  ultimo = ahora; ritmo = pausa ? 30 : Math.max(30, hueco, ritmo * .7); valle = t < 450 || nuevo ? f : Math.min(valle, f);
   if (viaje) { if (t > 450 && nuevo) pendiente = baja ? 1 : -1; return e.preventDefault(); }   // gesto hecho durante el salto: espera su turno
   const c = apartados[enPantalla()].getBoundingClientRect(), alto = innerHeight;
   if (c.height > alto + 4 && (baja ? c.bottom > alto + 4 : c.top < -4)) return;   // apartado más alto que la pantalla
